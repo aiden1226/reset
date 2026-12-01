@@ -1,0 +1,996 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Reset.">
+<title>Reset.</title>
+
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #292929;
+  --card: #111;
+  --raise: #202020;
+  --text: #eee;
+  --muted: #aaa;
+  --line: #393939;
+  --accent: #a6d5b8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px system-ui, sans-serif;
+  transition: background .25s;
+}
+
+body[data-theme="charcoal"] {
+  --bg: #090909;
+  --card: #151515;
+}
+
+body[data-theme="light"] {
+  color-scheme: light;
+  --bg: #e4e5e1;
+  --card: #fff;
+  --raise: #f1f2ef;
+  --text: #202520;
+  --muted: #626962;
+  --line: #d5dad5;
+  --accent: #276447;
+}
+
+main {
+  max-width: 1000px;
+  margin: auto;
+  padding: 24px 14px 100px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+h1 {
+  font-size: 54px;
+  letter-spacing: -4px;
+  margin: 0;
+}
+
+h2 {
+  font-size: 21px;
+  letter-spacing: -.6px;
+  margin: 0 0 10px;
+}
+
+p {
+  line-height: 1.6;
+  margin: 8px 0;
+  color: var(--muted);
+}
+
+small {
+  color: var(--muted);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 22px;
+  min-width: 0;
+  animation: enter .4s ease both;
+}
+
+.full {
+  grid-column: 1 / -1;
+}
+
+.hero {
+  background:
+    radial-gradient(
+      ellipse at top right,
+      #78c99a20,
+      transparent 70%
+    ),
+    var(--card);
+}
+
+.big {
+  font-size: 46px;
+  letter-spacing: -2px;
+  font-weight: 750;
+  color: var(--accent);
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  border: 1px solid var(--line);
+  background: var(--raise);
+  color: var(--text);
+  border-radius: 12px;
+  padding: 12px 16px;
+  cursor: pointer;
+  transition: transform .2s;
+}
+
+button:hover {
+  transform: translateY(-2px);
+}
+
+button.primary {
+  background: var(--accent);
+  color: #10251a;
+  border: 0;
+  font-weight: 700;
+}
+
+body[data-theme="light"] button.primary {
+  color: white;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  background: var(--raise);
+  border: 1px solid var(--line);
+  color: var(--text);
+  border-radius: 12px;
+  padding: 13px;
+  margin: 8px 0 12px;
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+label {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+article {
+  padding: 14px;
+  background: var(--raise);
+  border-radius: 12px;
+  margin: 8px 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+article button {
+  float: right;
+  padding: 5px 9px;
+}
+
+nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--card);
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 8px
+    calc(12px + env(safe-area-inset-bottom));
+  z-index: 5;
+}
+
+nav button {
+  border: 0;
+  background: transparent;
+}
+
+nav button.active {
+  background: var(--raise);
+  color: var(--accent);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.tag {
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  padding: 6px 12px;
+  color: var(--muted);
+}
+
+#status {
+  position: fixed;
+  bottom: 85px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  z-index: 9;
+  max-width: 90vw;
+}
+
+a {
+  color: var(--accent);
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 650px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    padding: 18px;
+  }
+
+  nav button {
+    padding: 10px;
+  }
+
+  h1 {
+    font-size: 46px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main>
+
+<header>
+  <div>
+    <h1>Reset.</h1>
+    <p>Small steps. Meaningful change.</p>
+  </div>
+
+  <span class="tag">V1.0</span>
+</header>
+
+<!-- HOME PAGE -->
+
+<section id="home" class="grid">
+
+  <div class="card full hero">
+    <small>Your journey</small>
+
+    <div class="big" id="goalTitle">
+      Start with a goal
+    </div>
+
+    <p id="goalDate"></p>
+
+    <p>Setbacks do not erase your progress.</p>
+
+    <button onclick="go('settings')">
+      Edit personal goal
+    </button>
+  </div>
+
+  <div class="card">
+    <h2>Daily check-in</h2>
+
+    <label for="mood">
+      How are you feeling?
+    </label>
+
+    <select id="mood">
+      <option>Good</option>
+      <option>Okay</option>
+      <option>Struggling</option>
+    </select>
+
+    <label for="step">
+      One positive step today (optional)
+    </label>
+
+    <input
+      id="step"
+      maxlength="300"
+      placeholder="Something that helped"
+    >
+
+    <button class="primary" id="check">
+      Save check-in
+    </button>
+  </div>
+
+  <div class="card">
+    <h2>Your progress</h2>
+
+    <div class="big" id="count">0</div>
+
+    <p>Days with a recorded check-in</p>
+
+    <p>There is no penalty for missing a day.</p>
+
+    <button onclick="go('progress')">
+      View history
+    </button>
+  </div>
+
+  <div class="card full">
+    <h2>Need support?</h2>
+
+    <p>
+      Try a short change of activity,
+      spend time with someone you trust,
+      or reach out for help.
+    </p>
+
+    <button class="primary" onclick="go('support')">
+      Support tools
+    </button>
+  </div>
+
+</section>
+
+<!-- PROGRESS PAGE -->
+
+<section id="progress" class="grid" hidden>
+
+  <div class="card full">
+    <h2>Progress history</h2>
+
+    <p>
+      Reflect on what helps.
+      Difficult days count too.
+    </p>
+
+    <div id="history"></div>
+  </div>
+
+</section>
+
+<!-- JOURNAL PAGE -->
+
+<section id="journal" class="grid" hidden>
+
+  <div class="card full">
+    <h2>Reflection journal</h2>
+
+    <p>
+      What helped today?
+      What support would make tomorrow easier?
+    </p>
+
+    <textarea
+      id="note"
+      maxlength="3000"
+      aria-label="Journal entry"
+      placeholder="Write a reflection..."
+    ></textarea>
+
+    <button class="primary" id="saveNote">
+      Save reflection
+    </button>
+
+    <div id="notes"></div>
+  </div>
+
+</section>
+
+<!-- SUPPORT PAGE -->
+
+<section id="support" class="grid" hidden>
+
+  <div class="card full">
+
+    <h2>Support tools</h2>
+
+    <p>
+      Choose a small, safe action that feels
+      manageable right now.
+    </p>
+
+    <article>Change your surroundings: move somewhere comfortable or spend time with a trusted person.</article>
+
+    <article>Try a calming activity: listen to music, draw, or notice the things around you.</article>
+
+    <article>Reach out: tell a trusted adult, counselor, or healthcare professional what you are struggling with.</article>
+
+    <h2 style="margin-top:20px">
+      Getting help
+    </h2>
+
+    <p>
+      If your goal involves alcohol, drugs or
+      medication, talk to a healthcare professional
+      before stopping. Some withdrawal symptoms
+      can be dangerous. This app does not provide
+      detox or treatment instructions.
+    </p>
+
+    <p>
+      If you are in immediate danger,
+      call emergency services (911 in the US).
+    </p>
+
+    <p>
+      This app is a reflection tool,
+      not addiction treatment.
+    </p>
+
+  </div>
+
+</section>
+
+<!-- SETTINGS PAGE -->
+
+<section id="settings" class="grid" hidden>
+
+  <div class="card full">
+
+    <h2>Personal goal</h2>
+
+    <label for="goal">
+      What would you like to work toward?
+    </label>
+
+    <input
+      id="goal"
+      maxlength="100"
+      placeholder="Build a healthier routine"
+    >
+
+    <button class="primary" id="saveGoal">
+      Save goal
+    </button>
+
+  </div>
+
+  <div class="card">
+
+    <h2>Appearance</h2>
+
+    <div class="row">
+      <button data-theme="gray">Gray</button>
+      <button data-theme="charcoal">Charcoal</button>
+      <button data-theme="light">Light</button>
+    </div>
+
+  </div>
+
+  <div class="card">
+
+    <h2>Data &amp; backup</h2>
+
+    <p>
+      Records are stored locally, without encryption.
+      Avoid sensitive details on shared devices.
+      Exported files are private information;
+      do not upload them to GitHub.
+    </p>
+
+    <div class="row">
+
+      <button id="export">
+        Export file
+      </button>
+
+      <button id="import">
+        Import file
+      </button>
+
+      <button id="clear">
+        Clear data
+      </button>
+
+    </div>
+
+    <input
+      id="file"
+      type="file"
+      accept=".json,application/json"
+      hidden
+    >
+
+  </div>
+
+</section>
+
+</main>
+
+<!-- NAVIGATION -->
+
+<nav aria-label="Navigation">
+
+  <button data-page="home" class="active">
+    Home
+  </button>
+
+  <button data-page="progress">
+    Progress
+  </button>
+
+  <button data-page="journal">
+    Journal
+  </button>
+
+  <button data-page="support">
+    Support
+  </button>
+
+  <button data-page="settings">
+    Settings
+  </button>
+
+</nav>
+
+<div id="status" role="status" hidden></div>
+
+<script>
+
+const $ = id => document.getElementById(id);
+
+const key = "reset-app-v1";
+
+const fresh = () => ({
+  goal: "",
+  started: null,
+  theme: "gray",
+  checks: [],
+  notes: []
+});
+
+let data = fresh();
+let timer;
+
+/* VALIDATE SAVED DATA */
+
+function valid(d) {
+
+  return d &&
+    typeof d.goal === "string" &&
+    d.goal.length <= 100 &&
+
+    (
+      d.started === null ||
+      (
+        typeof d.started === "string" &&
+        Number.isFinite(Date.parse(d.started))
+      )
+    ) &&
+
+    ["gray", "charcoal", "light"].includes(d.theme) &&
+
+    ["checks", "notes"].every(k =>
+      Array.isArray(d[k]) &&
+      d[k].length <= 10000 &&
+
+      d[k].every(x =>
+        x &&
+        typeof x.text === "string" &&
+        x.text.length <= 3000 &&
+        typeof x.time === "string" &&
+        Number.isFinite(Date.parse(x.time))
+      )
+    );
+}
+
+/* LOAD LOCAL STORAGE */
+
+try {
+
+  const d = JSON.parse(
+    localStorage.getItem(key)
+  );
+
+  if (valid(d)) {
+    data = d;
+  }
+
+} catch {}
+
+/* NOTIFICATIONS */
+
+function toast(text) {
+
+  $("status").textContent = text;
+  $("status").hidden = false;
+
+  clearTimeout(timer);
+
+  timer = setTimeout(() => {
+    $("status").hidden = true;
+  }, 3500);
+
+}
+
+/* SAVE DATA */
+
+function save(message) {
+
+  try {
+
+    localStorage.setItem(
+      key,
+      JSON.stringify(data)
+    );
+
+    toast(message);
+
+  } catch {
+
+    toast(
+      "Storage unavailable. Changes are only in this session."
+    );
+
+  }
+
+  render();
+
+}
+
+/* PAGE NAVIGATION */
+
+function go(page) {
+
+  document
+    .querySelectorAll("main > section")
+    .forEach(section => {
+      section.hidden = section.id !== page;
+    });
+
+  document
+    .querySelectorAll("[data-page]")
+    .forEach(button => {
+
+      button.classList.toggle(
+        "active",
+        button.dataset.page === page
+      );
+
+    });
+
+  window.scrollTo(0, 0);
+
+}
+
+document
+  .querySelectorAll("[data-page]")
+  .forEach(button => {
+
+    button.onclick = () => {
+      go(button.dataset.page);
+    };
+
+  });
+
+/* HISTORY LISTS */
+
+function list(id, k) {
+
+  $(id).replaceChildren();
+
+  if (!data[k].length) {
+
+    $(id).textContent = "Nothing recorded yet.";
+
+    return;
+
+  }
+
+  data[k].forEach((entry, index) => {
+
+    const article = document.createElement("article");
+
+    const button = document.createElement("button");
+
+    const time = document.createElement("small");
+
+    const text = document.createElement("div");
+
+    button.textContent = "Delete";
+
+    button.onclick = () => {
+
+      if (confirm("Delete this entry?")) {
+
+        data[k].splice(index, 1);
+
+        save("Entry deleted");
+
+      }
+
+    };
+
+    time.textContent =
+      new Date(entry.time).toLocaleString();
+
+    text.textContent = entry.text;
+
+    article.append(button, time, text);
+
+    $(id).append(article);
+
+  });
+
+}
+
+/* UPDATE DASHBOARD */
+
+function render() {
+
+  document.body.dataset.theme = data.theme;
+
+  $("goalTitle").textContent =
+    data.goal || "Start with a goal";
+
+  $("goalDate").textContent = data.started
+
+    ? "Started " +
+      new Date(data.started).toLocaleDateString()
+
+    : "Choose a meaningful change at your own pace.";
+
+  $("goal").value = data.goal;
+
+  $("count").textContent = new Set(
+
+    data.checks.map(entry =>
+      new Date(entry.time).toDateString()
+    )
+
+  ).size;
+
+  list("history", "checks");
+
+  list("notes", "notes");
+
+}
+
+/* PERSONAL GOALS */
+
+$("saveGoal").onclick = () => {
+
+  const goal = $("goal").value.trim();
+
+  if (!goal) {
+    return toast("Enter a goal first");
+  }
+
+  if (goal !== data.goal) {
+
+    data.started = new Date().toISOString();
+
+  }
+
+  data.goal = goal;
+
+  save("Goal saved");
+
+};
+
+/* DAILY CHECK-INS */
+
+$("check").onclick = () => {
+
+  const mood = $("mood").value;
+
+  const step = $("step").value.trim();
+
+  data.checks.unshift({
+
+    time: new Date().toISOString(),
+
+    text: mood + (step ? " — " + step : "")
+
+  });
+
+  $("step").value = "";
+
+  save("Check-in saved");
+
+};
+
+/* JOURNAL */
+
+$("saveNote").onclick = () => {
+
+  const text = $("note").value.trim();
+
+  if (!text) {
+    return toast("Write a reflection first");
+  }
+
+  data.notes.unshift({
+
+    time: new Date().toISOString(),
+
+    text: text
+
+  });
+
+  $("note").value = "";
+
+  save("Reflection saved");
+
+};
+
+/* THEME SETTINGS */
+
+document
+  .querySelectorAll("button[data-theme]")
+  .forEach(button => {
+
+    button.onclick = () => {
+
+      data.theme = button.dataset.theme;
+
+      save("Theme updated");
+
+    };
+
+  });
+
+/* EXPORT BACKUP FILE */
+
+$("export").onclick = () => {
+
+  const blob = new Blob(
+
+    [JSON.stringify(data, null, 2)],
+
+    { type: "application/json" }
+
+  );
+
+  const url = URL.createObjectURL(blob);
+
+  const link = document.createElement("a");
+
+  link.href = url;
+
+  link.download =
+    "reset-backup-" +
+    new Date().toISOString().slice(0, 10) +
+    ".json";
+
+  link.click();
+
+  setTimeout(() => {
+
+    URL.revokeObjectURL(url);
+
+  }, 30000);
+
+};
+
+/* IMPORT BACKUP FILE */
+
+$("import").onclick = () => {
+
+  $("file").click();
+
+};
+
+$("file").onchange = async () => {
+
+  try {
+
+    const file = $("file").files[0];
+
+    if (!file) return;
+
+    if (file.size > 10000000) {
+      throw new Error("File too large");
+    }
+
+    const imported = JSON.parse(
+      await file.text()
+    );
+
+    if (!valid(imported)) {
+      throw new Error("Invalid backup");
+    }
+
+    if (
+      confirm(
+        "Replace your current Reset data with this backup?"
+      )
+    ) {
+
+      data = imported;
+
+      save("Backup restored");
+
+    }
+
+  } catch {
+
+    toast("Invalid Reset backup file");
+
+  } finally {
+
+    $("file").value = "";
+
+  }
+
+};
+
+/* CLEAR ALL DATA */
+
+$("clear").onclick = () => {
+
+  if (
+    confirm(
+      "Delete all Reset data from this browser?"
+    )
+  ) {
+
+    data = fresh();
+
+    $("note").value = "";
+
+    $("step").value = "";
+
+    save("Data cleared");
+
+  }
+
+};
+
+/* INITIALIZE */
+
+render();
+
+</script>
+
+</body>
+</html>
